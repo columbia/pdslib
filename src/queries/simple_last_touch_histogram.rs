@@ -77,9 +77,9 @@ impl EpochReportRequest for SimpleLastTouchHistogramRequest {
         &self,
         relevant_events: &RelevantEvents<Self::Event>,
     ) -> Self::Report {
-        // Browse epochs in the order given by `epoch_ids, most recent
+        // Browse epochs in the order given by `epoch_ids`, most recent
         // epoch first. Within each epoch, we assume that events are
-        // stored in the order that they occured
+        // stored in the order that they occurred
         for epoch_id in self.epoch_ids() {
             let relevant_events_for_epoch =
                 relevant_events.for_epoch(&epoch_id);

@@ -137,7 +137,7 @@ pub trait FilterStorage {
 
     /// Attempts to consume the budget if sufficient.
     /// Tries to consume a given budget from the filter with ID `filter_id`.
-    /// If the filter does not yet exist, it is created with the default,
+    /// If the filter does not yet exist, it is created with the default
     /// capacity, then consumed from and stored.
     fn try_consume(
         &mut self,

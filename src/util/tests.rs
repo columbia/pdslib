@@ -15,7 +15,7 @@ pub fn init_default_logging() {
 // Sample mock values to reduce boilerplate in tests.
 
 impl<FID> StaticCapacities<FID, PureDPBudget> {
-    /// Sample capacitiy values for testing.
+    /// Sample capacity values for testing.
     pub fn mock() -> Self {
         Self::new(
             PureDPBudget::from(1.0),

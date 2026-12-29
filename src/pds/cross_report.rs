@@ -125,7 +125,7 @@ where
 
                     if consume_status != PdsFilterStatus::Continue {
                         panic!(
-                            "ERR: Phase 2 failed unexpectedly wtih status {consume_status:?} after Phase 1 succeeded"
+                            "ERR: Phase 2 failed unexpectedly with status {consume_status:?} after Phase 1 succeeded"
                         );
                     }
                 }

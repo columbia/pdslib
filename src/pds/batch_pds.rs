@@ -604,7 +604,7 @@ where
         let mut weighted_requests: Vec<(BatchedRequest<Q>, f64, f64)> = vec![];
 
         // For each request, find the minimum source budget across all sources.
-        // So it r appears in both q1's list of requests and q2's list, since
+        // So if r appears in both q1's list of requests and q2's list, since
         // we'll go through q1's list first we don't need to even remember about
         // q2.
         for request in requests {
@@ -946,7 +946,7 @@ mod tests {
                 requested_buckets: RequestedBuckets::AllBuckets,
             };
 
-        // Every single conversion sites gets a conversion.
+        // Every single conversion site gets a conversion.
         for i in 1..=9 {
             request_config.requested_epsilon = 0.9 + 0.01 * i as f64;
             batch_pds.register_report_request(BatchedRequest::new(
@@ -1011,7 +1011,7 @@ mod tests {
 
         let unallocated_requests = batch_pds.batch_phase(batched_requests)?;
 
-        // Requests have to all allocated or answered with a null report.
+        // Requests have to all be allocated or answered with a null report.
         assert!(unallocated_requests.is_empty());
 
         // Take all the reports that are ready to be released.
@@ -1115,7 +1115,7 @@ mod tests {
             histogram_size: 5,
         };
 
-        // Every single conversion sites gets a conversion. But news.ex comes
+        // Every single conversion site gets a conversion. But news.ex comes
         // first! If we only allocated online that could be terribly unfair for
         // blog.ex.
         for i in 1..=10 {

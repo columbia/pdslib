@@ -30,10 +30,10 @@ where
     pub filter_storage: FS,
 
     /// This PhantomData serves two purposes:
-    /// 1. It Defines the Q and ERR generics on the struct instead of on each
+    /// 1. It defines the Q and ERR generics on the struct instead of on each
     ///    individual function, reducing boilerplate
     /// 2. Cell<> ensures this struct is not Sync, thus not usable from
-    ///    multiple multiple threads simultaneously
+    ///    multiple threads simultaneously
     _phantom: PhantomData<Cell<(Q, ERR)>>,
 }
 
@@ -125,7 +125,7 @@ where
                     )?;
 
                     if consume_status != PdsFilterStatus::Continue {
-                        panic!("ERR: Phase 2 failed unexpectedly wtih status {consume_status:?} after Phase 1 succeeded");
+                        panic!("ERR: Phase 2 failed unexpectedly with status {consume_status:?} after Phase 1 succeeded");
                     }
                 }
 

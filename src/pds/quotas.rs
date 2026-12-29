@@ -117,7 +117,7 @@ impl<B: Budget, E: EpochId, U: Uri> FilterCapacities
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum PdsFilterStatus<FID> {
-    /// No filter was out budget, the atomic check passed for this epoch
+    /// No filter was out of budget, the atomic check passed for this epoch
     Continue,
 
     /// At least one filter was out of budget, the atomic check failed for this

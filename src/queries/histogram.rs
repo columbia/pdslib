@@ -50,7 +50,7 @@ where
     /// will be obtained by retrieving *relevant* events from the event
     /// storage.
     ///
-    /// Events with value 0 can be omitted since whey won't appear in the
+    /// Events with value 0 can be omitted since they won't appear in the
     /// `compute_report` sum. Histogram buckets are padded with zeros at
     /// aggregation time.
     ///
@@ -79,7 +79,7 @@ where
         // values according to the requested attribution logic, so we
         // should be able to aggregate values directly. For example, in the case
         // of LastTouch logic, only the last value for an event will be
-        // selected, so the sum is juat that singular value.
+        // selected, so the sum is just that singular value.
         //
         // The order matters, since events that are attributed last might be
         // dropped by the contribution cap. `event_values` is in charge of
@@ -138,7 +138,7 @@ where
     /// Computes the global sensitivity.
     /// See https://arxiv.org/pdf/2405.16719, Thm. 18
     fn histogram_multi_epoch_report_global_sensitivity(&self) -> f64 {
-        // NOTE: if we have only one possible bin (histogram in R instead or
+        // NOTE: if we have only one possible bin (histogram in R instead of
         // R^m), then we can remove the factor 2. But this constraint is
         // not enforceable with HashMap<BucketKey, f64>, so for
         // use-cases that have one bin we should use a custom type
